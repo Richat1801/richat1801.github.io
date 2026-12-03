@@ -1,0 +1,31 @@
+input: 94 data rows, columns: date, price_usd, volume_usd
+FIX date format line 9: "Sep 20, 2026" -> 2026-09-20
+FIX date format line 25: "10/09/2026" -> 2026-09-10
+FIX date format line 37: "01/10/2026" -> 2026-10-01
+FIX date format line 51: "16/10/2026" -> 2026-10-16
+FIX date format line 83: "Nov 2, 2026" -> 2026-11-02
+FIX date format line 93: "Nov 28, 2026" -> 2026-11-28
+DROP 2026-09-25: missing/invalid price
+DROP 2026-11-07: missing/invalid price
+FIX 2026-10-30: negative volume -39982346305 -> 39982346305
+FIX 2026-11-24: missing volume imputed with median 29688620010
+FIX 2026-10-08: missing volume imputed with median 29688620010
+FIX 2026-09-13: negative volume -15195615507 -> 15195615507
+FIX row order: input was not chronological, sorted ascending by date
+FIX duplicate removed: 2026-09-15 (price 78173.35)
+FIX duplicate removed: 2026-10-05 (price 86489.73)
+FIX duplicate removed: 2026-10-27 (price 80029.43)
+FIX duplicate removed: 2026-11-21 (price 58817.93)
+FIX fat-finger price 2026-09-17: 761468 -> 76146.80 (local median 77496.20)
+FIX fat-finger price 2026-10-22: 840823 -> 84082.30 (local median 81601.74)
+FIX fat-finger price 2026-11-15: 641202 -> 64120.20 (local median 66809.49)
+
+output: 88 data rows -> clean.csv
+summary of fixes:
+  date_format_normalized: 6
+  duplicate_removed: 4
+  missing_price_dropped: 2
+  missing_volume_imputed: 2
+  negative_volume_fixed: 2
+  fat_finger_price_fixed: 3
+  rows_sorted: 1

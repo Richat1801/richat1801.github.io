@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceKu — Generator Invoice Freelancer & UMKM</title>
+<style>
+  :root{
+    --ink:#1a2332; --muted:#5b6b82; --line:#dbe2ec; --bg:#eef2f7;
+    --card:#ffffff; --accent:#2563eb; --accent-dark:#1d4ed8;
+    --danger:#dc2626; --ok:#0f766e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.45;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header.app{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+  header.app .logo{
+    width:42px;height:42px;border-radius:10px;background:var(--accent);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;flex:0 0 auto;
+  }
+  header.app h1{font-size:22px;margin:0}
+  header.app p{margin:0;color:var(--muted);font-size:13px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(16,24,40,.05);
+  }
+  .card h2{font-size:15px;margin:0 0 12px;letter-spacing:.02em}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  input[type="text"],input[type="date"],input[type="number"],textarea{
+    width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;
+    font:inherit;font-size:14px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid rgba(37,99,235,.35);border-color:var(--accent)}
+  textarea{resize:vertical;min-height:38px}
+  table{width:100%;border-collapse:collapse}
+  th{font-size:12px;text-align:left;color:var(--muted);font-weight:600;padding:6px 6px;border-bottom:2px solid var(--line)}
+  td{padding:6px;vertical-align:top;border-bottom:1px solid var(--line)}
+  td input{padding:7px 8px;font-size:13.5px}
+  .num{text-align:right}
+  td.num input{text-align:right}
+  .row-total{font-size:13.5px;text-align:right;padding-top:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .btn{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:9px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:600;
+    cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn:hover{background:#f3f6fb}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.danger{color:var(--danger);border-color:#f3c2c2;padding:6px 10px;font-size:12.5px}
+  .btn.danger:hover{background:#fef2f2}
+  .btn.small{padding:7px 11px;font-size:12.5px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .totals{margin-left:auto;width:min(340px,100%)}
+  .totals .line{display:flex;justify-content:space-between;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}
+  .totals .line.grand{border-top:2px solid var(--ink);margin-top:6px;padding-top:10px;font-size:17px;font-weight:800}
+  .totals .line.tax{color:var(--muted)}
+  .switch{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none}
+  .switch input{width:17px;height:17px;accent-color:var(--accent);cursor:pointer}
+  .totals-wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  .status{font-size:12.5px;color:var(--ok);min-height:18px;margin-top:8px}
+
+  /* ---------- Printable invoice (screen preview = print layout) ---------- */
+  #invoice-sheet{display:none}
+
+  @media print{
+    @page{margin:16mm}
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    header.app,.card.editor,.no-print{display:none !important}
+    #invoice-sheet{
+      display:block !important;color:#000;font-size:13.5px;
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    }
+    #invoice-sheet h1{font-size:26px;margin:0;letter-spacing:.04em}
+    #invoice-sheet .inv-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #000;padding-bottom:12px;margin-bottom:16px}
+    #invoice-sheet .inv-meta{text-align:right;font-size:13px}
+    #invoice-sheet .inv-meta div{margin:2px 0}
+    #invoice-sheet .inv-parties{display:flex;gap:32px;margin-bottom:18px}
+    #invoice-sheet .inv-parties .box{flex:1}
+    #invoice-sheet .inv-parties h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#444;margin:0 0 5px}
+    #invoice-sheet .inv-parties .name{font-weight:700;font-size:15px}
+    #invoice-sheet table{width:100%;border-collapse:collapse;margin-bottom:14px}
+    #invoice-sheet th{border-bottom:2px solid #000;padding:7px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#000;text-align:left}
+    #invoice-sheet td{border-bottom:1px solid #ccc;padding:7px 6px}
+    #invoice-sheet .num{text-align:right;font-variant-numeric:tabular-nums}
+    #invoice-sheet .inv-totals{margin-left:auto;width:300px}
+    #invoice-sheet .inv-totals .line{display:flex;justify-content:space-between;padding:4px 0}
+    #invoice-sheet .inv-totals .grand{border-top:2px solid #000;margin-top:5px;padding-top:8px;font-weight:800;font-size:16px}
+    #invoice-sheet .inv-notes{margin-top:26px;font-size:12.5px;color:#333;white-space:pre-wrap}
+    #invoice-sheet .inv-foot{margin-top:36px;font-size:11.5px;color:#666;border-top:1px solid #ccc;padding-top:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="app">
+    <div class="logo">Rp</div>
+    <div>
+      <h1>InvoiceKu</h1>
+      <p>Generator invoice untuk freelancer &amp; UMKM — isi, hitung otomatis, cetak.</p>
+    </div>
+  </header>
+
+  <!-- ======================= EDITOR ======================= -->
+  <section class="card editor" aria-label="Data invoice">
+    <h2>Data Invoice</h2>
+    <div class="grid">
+      <div>
+        <label for="f-seller">Nama / Usaha Pengirim</label>
+        <input type="text" id="f-seller" placeholder="cth: Studio Desain Maju Bersama">
+      </div>
+      <div>
+        <label for="f-number">Nomor Invoice</label>
+        <input type="text" id="f-number" placeholder="cth: INV/2026/001">
+      </div>
+      <div>
+        <label for="f-client">Nama Klien</label>
+        <input type="text" id="f-client" placeholder="cth: PT Sinar Abadi">
+      </div>
+      <div>
+        <label for="f-date">Tanggal Invoice</label>
+        <input type="date" id="f-date">
+      </div>
+      <div>
+        <label for="f-due">Jatuh Tempo (opsional)</label>
+        <input type="date" id="f-due">
+      </div>
+    </div>
+  </section>
+
+  <section class="card editor" aria-label="Rincian item">
+    <h2>Rincian Item</h2>
+    <div style="overflow-x:auto">
+    <table id="items-table">
+      <thead>
+        <tr>
+          <th style="min-width:200px">Deskripsi</th>
+          <th class="num" style="width:84px">Qty</th>
+          <th class="num" style="width:150px">Harga Satuan (Rp)</th>
+          <th class="num" style="width:140px">Jumlah (Rp)</th>
+          <th style="width:44px"></th>
+        </tr>
+      </thead>
+      <tbody id="items-body"></tbody>
+    </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn small" id="btn-add" type="button">+ Tambah Item</button>
+    </div>
+
+    <div class="totals-wrap" style="margin-top:16px">
+      <div>
+        <label class="switch">
+          <input type="checkbox" id="f-tax" checked>
+          Tambahkan PPN 11%
+        </label>
+        <div>
+          <label for="f-notes" style="margin-top:14px">Catatan (opsional)</label>
+          <textarea id="f-notes" placeholder="cth: Pembayaran via transfer BCA 1234567890 a.n. ..." style="width:min(420px,100%)"></textarea>
+        </div>
+      </div>
+      <div class="totals" aria-live="polite">
+        <div class="line"><span>Subtotal</span><span id="t-subtotal">Rp0</span></div>
+        <div class="line tax" id="row-tax"><span>PPN 11%</span><span id="t-tax">Rp0</span></div>
+        <div class="line grand"><span>Total</span><span id="t-total">Rp0</span></div>
+      </div>
+    </div>
+
+    <div class="toolbar no-print">
+      <button class="btn primary" id="btn-print" type="button">🖨 Cetak / Simpan PDF</button>
+      <button class="btn" id="btn-save" type="button">💾 Simpan</button>
+      <button class="btn" id="btn-new" type="button">✚ Invoice Baru</button>
+    </div>
+    <div class="status" id="status"></div>
+    <p class="note">Data tersimpan otomatis di browser ini (localStorage) — tidak dikirim ke server mana pun.</p>
+  </section>
+
+  <!-- ==================== PRINT SHEET ==================== -->
+  <section id="invoice-sheet" aria-hidden="true">
+    <div class="inv-head">
+      <div>
+        <h1>INVOICE</h1>
+        <div id="p-seller" style="font-weight:700;margin-top:4px"></div>
+      </div>
+      <div class="inv-meta">
+        <div><strong>No:</strong> <span id="p-number"></span></div>
+        <div><strong>Tanggal:</strong> <span id="p-date"></span></div>
+        <div id="p-due-row"><strong>Jatuh Tempo:</strong> <span id="p-due"></span></div>
+      </div>
+    </div>
+    <div class="inv-parties">
+      <div class="box">
+        <h3>Ditagihkan Kepada</h3>
+        <div class="name" id="p-client"></div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Deskripsi</th>
+          <th class="num" style="width:70px">Qty</th>
+          <th class="num" style="width:140px">Harga Satuan</th>
+          <th class="num" style="width:150px">Jumlah</th>
+        </tr>
+      </thead>
+      <tbody id="p-items"></tbody>
+    </table>
+    <div class="inv-totals">
+      <div class="line"><span>Subtotal</span><span id="p-subtotal"></span></div>
+      <div class="line" id="p-tax-row"><span>PPN 11%</span><span id="p-tax"></span></div>
+      <div class="line grand"><span>Total</span><span id="p-total"></span></div>
+    </div>
+    <div class="inv-notes" id="p-notes"></div>
+    <div class="inv-foot">Terima kasih atas kepercayaan Anda.</div>
+  </section>
+</div>
+
+<script>
+'use strict';
+
+/* ===== Pure calculation core (kept dependency-free & testable) ===== */
+var TAX_RATE = 0.11; // PPN 11%
+
+function lineTotal(qty, price) {
+  var q = Number(qty) || 0;
+  var p = Number(price) || 0;
+  if (q < 0) q = 0;
+  if (p < 0) p = 0;
+  return Math.round(q * p);
+}
+
+function computeTotals(items, taxEnabled) {
+  var subtotal = 0;
+  for (var i = 0; i < items.length; i++) {
+    subtotal += lineTotal(items[i].qty, items[i].price);
+  }
+  var tax = taxEnabled ? Math.round(subtotal * TAX_RATE) : 0;
+  return { subtotal: subtotal, tax: tax, total: subtotal + tax };
+}
+
+function formatRp(n) {
+  var v = Math.round(Number(n) || 0);
+  var sign = v < 0 ? '-' : '';
+  var digits = String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return sign + 'Rp' + digits;
+}
+
+/* ===== State & persistence ===== */
+var STORAGE_KEY = 'invoiceku.v1';
+
+function todayStr() {
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, '0');
+  var day = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+
+function defaultState() {
+  return {
+    seller: '',
+    number: '',
+    client: '',
+    date: todayStr(),
+    due: '',
+    notes: '',
+    taxEnabled: true,
+    items: [{ desc: '', qty: 1, price: 0 }]
+  };
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    var s = JSON.parse(raw);
+    if (!s || !Array.isArray(s.items)) return defaultState();
+    var d = defaultState();
+    for (var k in d) if (s[k] !== undefined) d[k] = s[k];
+    if (d.items.length === 0) d.items = [{ desc: '', qty: 1, price: 0 }];
+    return d;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState(showMsg) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (showMsg) setStatus('Tersimpan ✓ (' + new Date().toLocaleTimeString('id-ID') + ')');
+  } catch (e) {
+    setStatus('Gagal menyimpan: penyimpanan browser tidak tersedia.');
+  }
+}
+
+/* ===== DOM wiring ===== */
+var state = loadState();
+var els = {
+  seller: document.getElementById('f-seller'),
+  number: document.getElementById('f-number'),
+  client: document.getElementById('f-client'),
+  date: document.getElementById('f-date'),
+  due: document.getElementById('f-due'),
+  notes: document.getElementById('f-notes'),
+  tax: document.getElementById('f-tax'),
+  body: document.getElementById('items-body'),
+  subtotal: document.getElementById('t-subtotal'),
+  taxVal: document.getElementById('t-tax'),
+  total: document.getElementById('t-total'),
+  taxRow: document.getElementById('row-tax'),
+  status: document.getElementById('status')
+};
+var saveTimer = null;
+
+function setStatus(msg) { els.status.textContent = msg || ''; }
+
+function queueSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () { saveState(false); }, 350);
+}
+
+function renderItems() {
+  els.body.innerHTML = '';
+  state.items.forEach(function (item, idx) {
+    var tr = document.createElement('tr');
+
+    var tdDesc = document.createElement('td');
+    var inDesc = document.createElement('input');
+    inDesc.type = 'text';
+    inDesc.placeholder = 'Deskripsi jasa / barang';
+    inDesc.value = item.desc;
+    inDesc.setAttribute('aria-label', 'Deskripsi item ' + (idx + 1));
+    inDesc.addEventListener('input', function () { item.desc = inDesc.value; queueSave(); syncPrint(); });
+    tdDesc.appendChild(inDesc);
+
+    var tdQty = document.createElement('td');
+    var inQty = document.createElement('input');
+    inQty.type = 'number'; inQty.min = '0'; inQty.step = 'any';
+    inQty.value = item.qty;
+    inQty.setAttribute('aria-label', 'Qty item ' + (idx + 1));
+    inQty.addEventListener('input', function () { item.qty = inQty.value; recalc(); queueSave(); syncPrint(); });
+    tdQty.appendChild(inQty);
+
+    var tdPrice = document.createElement('td');
+    var inPrice = document.createElement('input');
+    inPrice.type = 'number'; inPrice.min = '0'; inPrice.step = 'any';
+    inPrice.value = item.price;
+    inPrice.setAttribute('aria-label', 'Harga satuan item ' + (idx + 1));
+    inPrice.addEventListener('input', function () { item.price = inPrice.value; recalc(); queueSave(); syncPrint(); });
+    tdPrice.appendChild(inPrice);
+
+    var tdTotal = document.createElement('td');
+    tdTotal.className = 'row-total';
+    tdTotal.textContent = formatRp(lineTotal(item.qty, item.price));
+
+    var tdDel = document.createElement('td');
+    var btnDel = document.createElement('button');
+    btnDel.type = 'button';
+    btnDel.className = 'btn danger';
+    btnDel.textContent = '✕';
+    btnDel.title = 'Hapus item';
+    btnDel.setAttribute('aria-label', 'Hapus item ' + (idx + 1));
+    btnDel.addEventListener('click', function () {
+      state.items.splice(idx, 1);
+      if (state.items.length === 0) state.items.push({ desc: '', qty: 1, price: 0 });
+      renderItems(); recalc(); queueSave(); syncPrint();
+    });
+    tdDel.appendChild(btnDel);
+
+    tr.appendChild(tdDesc); tr.appendChild(tdQty); tr.appendChild(tdPrice);
+    tr.appendChild(tdTotal); tr.appendChild(tdDel);
+    els.body.appendChild(tr);
+  });
+}
+
+function recalc() {
+  var t = computeTotals(state.items, state.taxEnabled);
+  els.subtotal.textContent = formatRp(t.subtotal);
+  els.taxVal.textContent = formatRp(t.tax);
+  els.total.textContent = formatRp(t.total);
+  els.taxRow.style.display = state.taxEnabled ? '' : 'none';
+  // Refresh per-row totals without rebuilding inputs (keeps focus).
+  var rows = els.body.querySelectorAll('.row-total');
+  rows.forEach(function (cell, i) {
+    cell.textContent = formatRp(lineTotal(state.items[i].qty, state.items[i].price));
+  });
+  return t;
+}
+
+function prettyDate(iso) {
+  if (!iso) return '-';
+  var parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  var months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  var m = parseInt(parts[1], 10);
+  return parseInt(parts[2], 10) + ' ' + (months[m - 1] || parts[1]) + ' ' + parts[0];
+}
+
+function syncPrint() {
+  var t = computeTotals(state.items, state.taxEnabled);
+  document.getElementById('p-seller').textContent = state.seller || '';
+  document.getElementById('p-number').textContent = state.number || '-';
+  document.getElementById('p-date').textContent = prettyDate(state.date);
+  document.getElementById('p-client').textContent = state.client || '-';
+  var dueRow = document.getElementById('p-due-row');
+  if (state.due) {
+    dueRow.style.display = '';
+    document.getElementById('p-due').textContent = prettyDate(state.due);
+  } else {
+    dueRow.style.display = 'none';
+  }
+  var tbody = document.getElementById('p-items');
+  tbody.innerHTML = '';
+  state.items.forEach(function (item) {
+    var tr = document.createElement('tr');
+    function cell(txt, cls) {
+      var td = document.createElement('td');
+      if (cls) td.className = cls;
+      td.textContent = txt;
+      return td;
+    }
+    tr.appendChild(cell(item.desc || '-'));
+    tr.appendChild(cell(String(Number(item.qty) || 0), 'num'));
+    tr.appendChild(cell(formatRp(item.price), 'num'));
+    tr.appendChild(cell(formatRp(lineTotal(item.qty, item.price)), 'num'));
+    tbody.appendChild(tr);
+  });
+  document.getElementById('p-subtotal').textContent = formatRp(t.subtotal);
+  var taxRow = document.getElementById('p-tax-row');
+  taxRow.style.display = state.taxEnabled ? '' : 'none';
+  document.getElementById('p-tax').textContent = formatRp(t.tax);
+  document.getElementById('p-total').textContent = formatRp(t.total);
+  var notesEl = document.getElementById('p-notes');
+  notesEl.textContent = state.notes ? 'Catatan: ' + state.notes : '';
+}
+
+function bindHeader() {
+  var map = [
+    [els.seller, 'seller'], [els.number, 'number'], [els.client, 'client'],
+    [els.date, 'date'], [els.due, 'due'], [els.notes, 'notes']
+  ];
+  map.forEach(function (pair) {
+    pair[0].value = state[pair[1]] || '';
+    pair[0].addEventListener('input', function () {
+      state[pair[1]] = pair[0].value;
+      queueSave(); syncPrint();
+    });
+  });
+  els.tax.checked = !!state.taxEnabled;
+  els.tax.addEventListener('change', function () {
+    state.taxEnabled = els.tax.checked;
+    recalc(); queueSave(); syncPrint();
+  });
+}
+
+document.getElementById('btn-add').addEventListener('click', function () {
+  state.items.push({ desc: '', qty: 1, price: 0 });
+  renderItems(); recalc(); queueSave(); syncPrint();
+  var inputs = els.body.querySelectorAll('tr:last-child input[type="text"]');
+  if (inputs.length) inputs[0].focus();
+});
+
+document.getElementById('btn-save').addEventListener('click', function () { saveState(true); });
+
+document.getElementById('btn-new').addEventListener('click', function () {
+  if (!confirm('Mulai invoice baru? Data saat ini akan diganti (yang tersimpan ikut terhapus).')) return;
+  state = defaultState();
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  bindHeaderValues();
+  renderItems(); recalc(); syncPrint();
+  setStatus('Invoice baru dibuat.');
+});
+
+function bindHeaderValues() {
+  els.seller.value = state.seller; els.number.value = state.number;
+  els.client.value = state.client; els.date.value = state.date;
+  els.due.value = state.due; els.notes.value = state.notes;
+  els.tax.checked = !!state.taxEnabled;
+}
+
+document.getElementById('btn-print').addEventListener('click', function () {
+  syncPrint();
+  window.print();
+});
+window.addEventListener('beforeprint', syncPrint);
+
+/* ===== Init ===== */
+bindHeader();
+renderItems();
+recalc();
+syncPrint();
+</script>
+</body>
+</html>

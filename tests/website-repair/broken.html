@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Senja — Coffee &amp; Kitchen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #2b2118; background: #fffaf3; }
+  header { background: #3e2723; color: #ffe0b2; padding: 14px 20px; display: flex; align-items: center; gap: 16px; }
+  header .logo { font-size: 22px; font-weight: 700; }
+  nav { margin-left: auto; }
+  nav a { color: #ffe0b2; text-decoration: none; margin: 0 10px; font-size: 15px; }
+  #menuBtn { display: none; background: none; border: 1px solid #ffe0b2; color: #ffe0b2; border-radius: 6px; padding: 6px 12px; font-size: 15px; cursor: pointer; }
+  .hero { padding: 48px 20px; text-align: center; background: #efebe9; }
+  .hero h1 { margin: 0 0 10px; font-size: 38px; }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: 17px; }
+  .hero img { margin-top: 24px; border-radius: 12px; }
+  .cards { display: flex; gap: 18px; padding: 32px 20px; max-width: 1080px; margin: 0 auto; }
+  .card { flex: 1; background: #fff; border: 1px solid #d7ccc8; border-radius: 10px; padding: 18px; }
+  .card img { border-radius: 8px; }
+  .card h3 { margin: 10px 0 6px; }
+  .wide-banner { background: #6d4c41; color: #fff; text-align: center; padding: 26px 10px; font-size: 20px; }
+  section.info { max-width: 1080px; margin: 0 auto; padding: 28px 20px; }
+  form { display: grid; gap: 10px; max-width: 480px; }
+  form input, form textarea { padding: 10px; border: 1px solid #bcaaa4; border-radius: 6px; font-size: 15px; font-family: inherit; }
+  form button { background: #3e2723; color: #ffe0b2; border: none; border-radius: 6px; padding: 12px; font-size: 16px; cursor: pointer; }
+  footer { background: #3e2723; color: #ffe0b2; padding: 22px 20px; text-align: center; font-size: 14px; }
+  footer a { color: #ffcc80; }
+  @media (max-width: 640px) {
+    #menuBtn { display: block; }
+    nav { display: none; position: absolute; top: 60px; right: 0; background: #3e2723; padding: 12px 20px; }
+    nav.open { display: block; }
+    nav a { display: block; margin: 8px 0; }
+    /* BUG 4: fixed 1080px row never stacks — cards overflow the phone screen */
+    .cards { width: 1080px; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Kopi Senja</div>
+  <button id="menuBtn" type="button">☰ Menu</button>
+  <nav id="mainNav">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Slow coffee, fast mornings.</h1>
+  <p>Single-origin beans, roasted in-house every Tuesday. Breakfast from 7:00, kitchen until 21:00.</p>
+  <!-- BUG 2: image path points at a folder that does not exist; BUG 7: no alt text -->
+  <img src="images/hero-coffee.jpg" width="720" height="360">
+</div>
+
+<!-- BUG 6: a 400-point hand-traced inline SVG logo repeated as decoration — ~28 KB of path data parsed on every load -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="bean" d="M10.00,2.00 L10.42,2.01 L10.83,2.03 L11.25,2.06 L11.67,2.10 L12.08,2.15 L12.50,2.21 L12.92,2.28 L13.33,2.36 L13.75,2.45 L14.17,2.55 L14.58,2.66 L15.00,2.78 L15.42,2.91 L15.83,3.05 L16.25,3.20 L16.67,3.36 L17.08,3.53 L17.50,3.71 L17.92,3.90 L18.33,4.10 L18.75,4.31 L19.17,4.53 L19.58,4.76 L20.00,5.00 L20.42,5.25 L20.83,5.51 L21.25,5.78 L21.67,6.06 L22.08,6.35 L22.50,6.65 L22.92,6.96 L23.33,7.28 L23.75,7.61 L24.17,7.95 L24.58,8.30 L25.00,8.66 L25.42,9.03 L25.83,9.41 L26.25,9.80 L26.67,10.20 L27.08,10.61 L27.50,11.03 L27.92,11.46 L28.33,11.90 L28.75,12.35 L29.17,12.81 L29.58,13.28 L30.00,13.76 L30.42,14.25 L30.83,14.75 L31.25,15.26 L31.67,15.78 L32.08,16.31 L32.50,16.85 L32.92,17.40 L33.33,17.96 L33.75,18.53 L34.17,19.11 L34.58,19.70 L35.00,20.30 L35.42,20.91 L35.83,21.53 L36.25,22.16 L36.67,22.80 L37.08,23.45 L37.50,24.11 L37.92,24.78 L38.33,25.46 L38.75,26.15 L39.17,26.85 L39.58,27.56 L40.00,28.28 L40.42,29.01 L40.83,29.75 L41.25,30.50 L41.67,31.26 L42.08,32.03 L42.50,32.81 L42.92,33.60 L43.33,34.40 L43.75,35.21 L44.17,36.03 L44.58,36.86 L45.00,37.70 L45.42,38.55 L45.83,39.41 L46.25,40.28 L46.67,41.16 L47.08,42.05 L47.50,42.95 L47.92,43.86 L48.33,44.78 L48.75,45.71 L49.17,46.65 L49.58,47.60 L50.00,48.56 L50.42,49.53 L50.83,50.51 L51.25,51.50 L51.67,52.50 L52.08,53.51 L52.50,54.53 L52.92,55.56 L53.33,56.60 L53.75,57.65 L54.17,58.71 L54.58,59.78 L55.00,60.86 L55.42,61.95 L55.83,63.05 L56.25,64.16 L56.67,65.28 L57.08,66.41 L57.50,67.55 L57.92,68.70 L58.33,69.86 L58.75,71.03 L59.17,72.21 L59.58,73.40 L60.00,74.60 L59.58,75.81 L59.17,77.03 L58.75,78.26 L58.33,79.50 L57.92,80.75 L57.50,82.01 L57.08,83.28 L56.67,84.56 L56.25,85.85 L55.83,87.15 L55.42,88.46 L55.00,89.78 L54.58,91.11 L54.17,92.45 L53.75,93.80 L53.33,95.16 L52.92,96.53 L52.50,97.91 L52.08,99.30 L51.67,100.70 L51.25,102.11 L50.83,103.53 L50.42,104.96 L50.00,106.40 L49.58,107.85 L49.17,109.31 L48.75,110.78 L48.33,112.26 L47.92,113.75 L47.50,115.25 L47.08,116.76 L46.67,118.28 L46.25,119.81 L45.83,121.35 L45.42,122.90 L45.00,124.46 L44.58,126.03 L44.17,127.61 L43.75,129.20 L43.33,130.80 L42.92,132.41 L42.50,134.03 L42.08,135.66 L41.67,137.30 L41.25,138.95 L40.83,140.61 L40.42,142.28 L40.00,143.96 L39.58,145.65 L39.17,147.35 L38.75,149.06 L38.33,150.78 L37.92,152.51 L37.50,154.25 L37.08,156.00 L36.67,157.76 L36.25,159.53 L35.83,161.31 L35.42,163.10 L35.00,164.90 L34.58,166.71 L34.17,168.53 L33.75,170.36 L33.33,172.20 L32.92,174.05 L32.50,175.91 L32.08,177.78 L31.67,179.66 L31.25,181.55 L30.83,183.45 L30.42,185.36 L30.00,187.28 L29.58,189.21 L29.17,191.15 L28.75,193.10 L28.33,195.06 L27.92,197.03 L27.50,199.01 L27.08,201.00 L26.67,203.00 L26.25,205.01 L25.83,207.03 L25.42,209.06 L25.00,211.10 L24.58,213.15 L24.17,215.21 L23.75,217.28 L23.33,219.36 L22.92,221.45 L22.50,223.55 L22.08,225.66 L21.67,227.78 L21.25,229.91 L20.83,232.05 L20.42,234.20 L20.00,236.36 L19.58,238.53 L19.17,240.71 L18.75,242.90 L18.33,245.10 L17.92,247.31 L17.50,249.53 L17.08,251.76 L16.67,254.00 L16.25,256.25 L15.83,258.51 L15.42,260.78 L15.00,263.06 L14.58,265.35 L14.17,267.65 L13.75,269.96 L13.33,272.28 L12.92,274.61 L12.50,276.95 L12.08,279.30 L11.67,281.66 L11.25,284.03 L10.83,286.41 L10.42,288.80 L10.00,291.20 L9.58,288.80 L9.17,286.41 L8.75,284.03 L8.33,281.66 L7.92,279.30 L7.50,276.95 L7.08,274.61 L6.67,272.28 L6.25,269.96 L5.83,267.65 L5.42,265.35 L5.00,263.06 L4.58,260.78 L4.17,258.51 L3.75,256.25 L3.33,254.00 L2.92,251.76 L2.50,249.53 L2.08,247.31 L1.67,245.10 L1.25,242.90 L0.83,240.71 L0.42,238.53 L0.00,236.36 L0.42,234.20 L0.83,232.05 L1.25,229.91 L1.67,227.78 L2.08,225.66 L2.50,223.55 L2.92,221.45 L3.33,219.36 L3.75,217.28 L4.17,215.21 L4.58,213.15 L5.00,211.10 L5.42,209.06 L5.83,207.03 L6.25,205.01 L6.67,203.00 L7.08,201.00 L7.50,199.01 L7.92,197.03 L8.33,195.06 L8.75,193.10 L9.17,191.15 L9.58,189.21 L10.00,187.28 L10.42,185.36 L10.83,183.45 L11.25,181.55 L11.67,179.66 L12.08,177.78 L12.50,175.91 L12.92,174.05 L13.33,172.20 L13.75,170.36 L14.17,168.53 L14.58,166.71 L15.00,164.90 L15.42,163.10 L15.83,161.31 L16.25,159.53 L16.67,157.76 L17.08,156.00 L17.50,154.25 L17.92,152.51 L18.33,150.78 L18.75,149.06 L19.17,147.35 L19.58,145.65 L20.00,143.96 L20.42,142.28 L20.83,140.61 L21.25,138.95 L21.67,137.30 L22.08,135.66 L22.50,134.03 L22.92,132.41 L23.33,130.80 L23.75,129.20 L24.17,127.61 L24.58,126.03 L25.00,124.46 L25.42,122.90 L25.83,121.35 L26.25,119.81 L26.67,118.28 L27.08,116.76 L27.50,115.25 L27.92,113.75 L28.33,112.26 L28.75,110.78 L29.17,109.31 L29.58,107.85 L30.00,106.40 L30.42,104.96 L30.83,103.53 L31.25,102.11 L31.67,100.70 L32.08,99.30 L32.50,97.91 L32.92,96.53 L33.33,95.16 L33.75,93.80 L34.17,92.45 L34.58,91.11 L35.00,89.78 L35.42,88.46 L35.83,87.15 L36.25,85.85 L36.67,84.56 L37.08,83.28 L37.50,82.01 L37.92,80.75 L38.33,79.50 L38.75,78.26 L39.17,77.03 L39.58,75.81 Z"/></defs></svg>
+
+<div class="cards" id="menu">
+  <div class="card">
+    <!-- BUG 2: hotlinked placeholder host that is long dead; BUG 7: no alt text -->
+    <img src="http://placeholdit.imgix.net/~text?txtsize=33&txt=Espresso&w=350&h=150" width="350" height="150">
+    <h3>Espresso &amp; Filters</h3>
+    <p>Espresso, V60, Kalita and cold brew — beans from Gayo, Toraja and Kintamani.</p>
+  </div>
+  <div class="card">
+    <!-- BUG 2: missing file (typo in the file name); BUG 7: no alt text -->
+    <img src="assets/brunchh.jpg" width="350" height="150">
+    <h3>Brunch All Day</h3>
+    <p>Nasi lemak, shakshuka, sourdough toast and our famous sambal eggs.</p>
+  </div>
+  <div class="card">
+    <!-- BUG 7: no alt text -->
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=350" width="350" height="150">
+    <h3>Beans To Go</h3>
+    <p>Take a bag home. We grind to order for your brewer, free of charge.</p>
+  </div>
+</div>
+
+<div class="wide-banner">
+  Free delivery within 3 km on orders over Rp 100.000 — call us and we ride over.
+</div>
+
+<section class="info" id="about">
+  <h2>About Kopi Senja</h2>
+  <p>A small neighbourhood coffee shop in Kemang, Jakarta. Twelve seats, one roaster, no Wi-Fi password hunting — it is on the wall. Read our full story on the <a href="#story">story page</a> or check the <a href="#jobs">jobs board</a>.</p>
+  <!-- BUG 8: #story and #jobs anchors above point at sections that do not exist anywhere on the page -->
+</section>
+
+<section class="info" id="order">
+  <h2>Order Ahead</h2>
+  <p>Send your order and pick it up at the counter — no queue.</p>
+  <!-- BUG 3: the button is type="button" and has no handler anywhere, so submitting does nothing at all -->
+  <form id="orderForm" action="/order" method="post">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="tel" name="phone" placeholder="WhatsApp number" required>
+    <textarea name="items" rows="3" placeholder="e.g. 2x V60 Gayo, 1x nasi lemak" required></textarea>
+    <button type="button" id="sendBtn">Send Order</button>
+  </form>
+  <p id="orderStatus"></p>
+</section>
+
+<section class="info" id="contact">
+  <h2>Contact</h2>
+  <p>Jl. Kemang Raya No. 18, Jakarta Selatan<br>
+  Open daily 07:00–21:00<br>
+  <!-- BUG 5: tel: link carries spaces, dashes and parentheses — many phones refuse to dial it -->
+  Call us: <a href="tel:+62 (812) 3456-7890">+62 (812) 3456-7890</a><br>
+  WhatsApp: <a href="https://wa.me/6281234567890">chat with us</a></p>
+</section>
+
+<footer>
+  © 2026 Kopi Senja · Kemang, Jakarta · <a href="#menu">Menu</a> · <a href="#order">Order</a>
+</footer>
+
+<script>
+  // BUG 1: getElementByID does not exist (it is getElementById) — this throws a
+  // TypeError on load, so the click handler below is never attached and the
+  // mobile menu button is dead.
+  var btn = document.getElementByID('menuBtn');
+  btn.addEventListener('click', function () {
+    document.getElementById('mainNav').classList.toggle('open');
+  });
+</script>
+</body>
+</html>

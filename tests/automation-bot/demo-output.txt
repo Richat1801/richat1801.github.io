@@ -1,0 +1,51 @@
+=== Pocket Community Bot — scripted demo (simulated feed, no network) ===
+
+Members: @alice (30 days), @bob (10 days), @mallory (joined 2 minutes ago)
+
+--- Price feed warms up ---
+[06:00:00Z] 📊 BTC tick: $97,000
+[06:01:00Z] 📊 BTC tick: $97,450
+[06:02:00Z] 📊 BTC tick: $97,900
+
+--- Commands ---
+[06:03:00Z] @alice: !price BTC
+   BOT ➜ 💰 BTC is $97,900 (as of 2026-12-03T06:02:00.000Z).
+[06:03:05Z] @bob: !calc 12 * (3 + 4) / 2
+   BOT ➜ 🧮 12 * (3 + 4) / 2 = 42
+[06:03:09Z] @alice: !calc 0.15 * 240000
+   BOT ➜ 🧮 0.15 * 240000 = 36000
+[06:04:00Z] @bob: !remind 5 check the oven
+   BOT ➜ ⏰ Got it, @bob — I'll remind you in 5 min: "check the oven".
+[06:04:04Z] @alice: !help
+   BOT ➜ Commands: !price BTC · !calc <expression> · !remind <minutes> <text> · !help
+
+--- Spam moderation: new member posts links ---
+[06:05:00Z] @mallory: hey guys check this out https://totally-legit-airdrop.example.com claim now!!
+   BOT 🗑️  deleted message #6 (link from new member)
+   BOT ⚠️  warned @mallory (links are not allowed for new members yet)
+   BOT ➜ ⚠️ @mallory, links are disabled for new members. Stick around a bit first! (strike 1/2)
+[06:06:00Z] @mallory: sorry, one more: www.free-btc-doubler.example.net
+   BOT 🗑️  deleted message #7 (link from new member)
+   BOT 🔇 muted @mallory for 10 min (repeated spam links)
+   BOT ➜ 🔇 @mallory muted for 10 minutes (repeated spam links).
+[06:06:03Z] @alice: lol classic. anyway here is that article https://example.com/news (established member — allowed)
+
+--- Price action: BTC pumps >2% ---
+[06:07:00Z] 📊 BTC tick: $98,500
+[06:08:00Z] 📊 BTC tick: $99,800
+   BOT 🚨 📈 BTC ALERT: +2.89% — now $99,800 (was $97,000).
+[06:09:00Z] 📊 BTC tick: $100,400
+
+--- Reminder comes due ---
+[06:09:30Z] ⏱️  clock reaches bob's reminder time
+   BOT ➜ ⏰ @bob — reminder: check the oven
+
+--- Price action: BTC dumps >2% ---
+[06:11:00Z] 📊 BTC tick: $97,500
+   BOT 🚨 📉 BTC ALERT: -2.30% — now $97,500 (was $99,800).
+
+--- Wrap-up ---
+[06:12:00Z] @alice: !price BTC
+   BOT ➜ 💰 BTC is $97,500 (as of 2026-12-03T06:11:00.000Z).
+
+=== Demo finished ===

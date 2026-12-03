@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Senja — Coffee &amp; Kitchen</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #2b2118; background: #fffaf3; }
+  header { background: #3e2723; color: #ffe0b2; padding: 14px 20px; display: flex; align-items: center; gap: 16px; position: relative; }
+  header .logo { font-size: 22px; font-weight: 700; }
+  nav { margin-left: auto; }
+  nav a { color: #ffe0b2; text-decoration: none; margin: 0 10px; font-size: 15px; }
+  #menuBtn { display: none; background: none; border: 1px solid #ffe0b2; color: #ffe0b2; border-radius: 6px; padding: 6px 12px; font-size: 15px; cursor: pointer; }
+  .hero { padding: 48px 20px; text-align: center; background: #efebe9; }
+  .hero h1 { margin: 0 0 10px; font-size: 38px; }
+  .hero p { margin: 0 auto; max-width: 560px; font-size: 17px; }
+  .hero img { margin-top: 24px; border-radius: 12px; max-width: 100%; height: auto; }
+  .cards { display: flex; flex-wrap: wrap; gap: 18px; padding: 32px 20px; max-width: 1080px; margin: 0 auto; }
+  .card { flex: 1 1 260px; background: #fff; border: 1px solid #d7ccc8; border-radius: 10px; padding: 18px; }
+  .card img { border-radius: 8px; max-width: 100%; height: auto; }
+  .card h3 { margin: 10px 0 6px; }
+  .wide-banner { background: #6d4c41; color: #fff; text-align: center; padding: 26px 10px; font-size: 20px; }
+  section.info { max-width: 1080px; margin: 0 auto; padding: 28px 20px; }
+  form { display: grid; gap: 10px; max-width: 480px; }
+  form input, form textarea { padding: 10px; border: 1px solid #bcaaa4; border-radius: 6px; font-size: 15px; font-family: inherit; }
+  form button { background: #3e2723; color: #ffe0b2; border: none; border-radius: 6px; padding: 12px; font-size: 16px; cursor: pointer; }
+  #orderStatus { font-weight: 600; color: #2e7d32; min-height: 1.2em; }
+  footer { background: #3e2723; color: #ffe0b2; padding: 22px 20px; text-align: center; font-size: 14px; }
+  footer a { color: #ffcc80; }
+  @media (max-width: 640px) {
+    #menuBtn { display: block; }
+    nav { display: none; position: absolute; top: 60px; right: 0; background: #3e2723; padding: 12px 20px; z-index: 10; }
+    nav.open { display: block; }
+    nav a { display: block; margin: 8px 0; }
+    .cards { flex-direction: column; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Kopi Senja</div>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+  <nav id="mainNav">
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Slow coffee, fast mornings.</h1>
+  <p>Single-origin beans, roasted in-house every Tuesday. Breakfast from 7:00, kitchen until 21:00.</p>
+  <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=720" width="720" height="360" alt="A freshly poured cup of Kopi Senja coffee on the counter">
+</div>
+
+<!-- Optimised bean mark: one short path (~200 bytes) instead of a 400-point trace -->
+<svg width="34" height="44" viewBox="0 0 34 44" role="img" aria-label="Kopi Senja bean logo" style="display:block;margin:18px auto 0">
+  <ellipse cx="17" cy="22" rx="15" ry="20" fill="#6d4c41"/>
+  <path d="M17 4 C11 14, 23 30, 17 40" stroke="#3e2723" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>
+
+<div class="cards" id="menu">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=350" width="350" height="150" alt="Espresso being poured from the machine into a small cup">
+    <h3>Espresso &amp; Filters</h3>
+    <p>Espresso, V60, Kalita and cold brew — beans from Gayo, Toraja and Kintamani.</p>
+  </div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=350" width="350" height="150" alt="A brunch plate with eggs and sourdough toast">
+    <h3>Brunch All Day</h3>
+    <p>Nasi lemak, shakshuka, sourdough toast and our famous sambal eggs.</p>
+  </div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=350" width="350" height="150" alt="A bag of roasted coffee beans ready to take home">
+    <h3>Beans To Go</h3>
+    <p>Take a bag home. We grind to order for your brewer, free of charge.</p>
+  </div>
+</div>
+
+<div class="wide-banner">
+  Free delivery within 3 km on orders over Rp 100.000 — call us and we ride over.
+</div>
+
+<section class="info" id="about">
+  <h2>About Kopi Senja</h2>
+  <p>A small neighbourhood coffee shop in Kemang, Jakarta. Twelve seats, one roaster, no Wi-Fi password hunting — it is on the wall. Read more <a href="#about">about us</a> or ask about work on the <a href="#contact">contact section</a>.</p>
+</section>
+
+<section class="info" id="order">
+  <h2>Order Ahead</h2>
+  <p>Send your order and pick it up at the counter — no queue.</p>
+  <form id="orderForm" action="/order" method="post">
+    <input type="text" name="name" placeholder="Your name" required>
+    <input type="tel" name="phone" placeholder="WhatsApp number" required>
+    <textarea name="items" rows="3" placeholder="e.g. 2x V60 Gayo, 1x nasi lemak" required></textarea>
+    <button type="submit" id="sendBtn">Send Order</button>
+  </form>
+  <p id="orderStatus" role="status"></p>
+</section>
+
+<section class="info" id="contact">
+  <h2>Contact</h2>
+  <p>Jl. Kemang Raya No. 18, Jakarta Selatan<br>
+  Open daily 07:00–21:00<br>
+  Call us: <a href="tel:+6281234567890">+62 812-3456-7890</a><br>
+  WhatsApp: <a href="https://wa.me/6281234567890">chat with us</a></p>
+</section>
+
+<footer>
+  © 2026 Kopi Senja · Kemang, Jakarta · <a href="#menu">Menu</a> · <a href="#order">Order</a>
+</footer>
+
+<script>
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  var form = document.getElementById('orderForm');
+  var status = document.getElementById('orderStatus');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.elements.name.value.trim();
+    var items = form.elements.items.value.trim();
+    if (!name || !items) {
+      status.textContent = 'Please fill in your name and your order first.';
+      return;
+    }
+    status.textContent = 'Thanks, ' + name + '! Your order was received — we will WhatsApp you when it is ready.';
+    form.reset();
+  });
+</script>
+</body>
+</html>

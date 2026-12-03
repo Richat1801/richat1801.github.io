@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Freelance — Semua Jenis Project, Dikerjakan & Diverifikasi</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #10131a; color: #eef1f6; }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: #9aa5b5; margin: 0 0 26px; line-height: 1.55; }
+  .card { background: #181d29; border: 1px solid #2a3247; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0 0 10px; color: #c3ccd9; line-height: 1.55; font-size: 14.5px; }
+  .proof { background: #0d2b1a; border: 1px solid #1d5c38; color: #a7e8c0; border-radius: 8px; padding: 8px 12px; font-size: 13.5px; margin-bottom: 10px; line-height: 1.5; }
+  .links a { color: #7cc7ff; margin-right: 16px; font-size: 14px; }
+  .back { color: #7cc7ff; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a class="back" href="../">← Portofolio</a></p>
+  <h1>Tes Freelance — 7 Jenis Project</h1>
+  <p class="sub">Setiap item di bawah ini benar-benar dibuat dan diverifikasi jalan — bukan mockup. Untuk kategori "perbaikan" dan "data", masalahnya sengaja dibuat dulu, lalu diperbaiki, supaya proses kerjanya kelihatan.</p>
+
+  <div class="card">
+    <h2>1. Website Bisnis — "Kopi Senja"</h2>
+    <p>Website satu halaman untuk kedai kopi fiktif di Jakarta: hero, menu 10 item dengan harga, tentang, galeri, testimoni, lokasi & jam buka, tombol WhatsApp. Bahasa Indonesia, responsif di HP, tanpa JavaScript dan tanpa aset eksternal.</p>
+    <div class="proof">✔ Terverifikasi: halaman + CSS tersaji HTTP 200, struktur HTML valid, semua anchor & harga ada.</div>
+    <div class="links"><a href="business-website/">Buka websitenya</a><a href="business-website/README.md">README</a></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Perbaikan Website — Rusak → Bener</h2>
+    <p>Satu halaman yang sama dalam dua versi: versi rusak dengan 8 bug realistis (menu mobile mati karena typo JavaScript, gambar hilang, form tidak jalan, layout jebol di HP, link tel: tidak bisa diklik, SVG 28 KB yang bikin berat, alt text hilang, anchor mati) — dan versi perbaikannya.</p>
+    <div class="proof">✔ 8 bug ditanam, 8 diperbaiki. Versi rusak terbukti error saat dijalankan; versi perbaikan jalan tanpa error, menu & form berfungsi saat disimulasikan.</div>
+    <div class="links"><a href="website-repair/broken.html">Versi rusak</a><a href="website-repair/fixed.html">Versi perbaikan</a><a href="website-repair/FIXLOG.md">Catatan bug (FIXLOG)</a></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Bot & Otomasi — Bot Komunitas + Alert Harga</h2>
+    <p>Bot Node.js tanpa dependensi: perintah !price / !calc / !remind, moderasi otomatis (link dari member baru dihapus, 2x pelanggaran = mute), dan alert otomatis saat harga BTC bergerak &gt;2%. Dites lewat simulasi chat + harga offline.</p>
+    <div class="proof">✔ Demo jalan: alert naik +2,89% dan turun −2,30% sama-sama nembak, spam keblokir sampai kena mute, reminder nembak tepat waktu.</div>
+    <div class="links"><a href="automation-bot/demo-output.txt">Lihat output demo</a><a href="automation-bot/README.md">README</a><a href="automation-bot/bot.mjs">Kode bot</a></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Web App Tool — Generator Invoice</h2>
+    <p>Aplikasi web satu file: tambah/hapus item, subtotal + PPN 11% + total otomatis dalam format Rp, tersimpan otomatis di browser, dan tombol Print yang mencetak invoice bersih siap kirim ke klien.</p>
+    <div class="proof">✔ Logika hitungannya dites 21 assertion di Node — semua lolos, termasuk pembulatan PPN dan format miliaran.</div>
+    <div class="links"><a href="invoice-tool/">Buka aplikasinya</a><a href="invoice-tool/README.md">README</a></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Game Web — Pocket Soccer & lainnya</h2>
+    <p>Game bola top-down 5v5 lawan CPU (dribble, passing, shooting, kiper, tackle, timer 2 menit) + kontrol sentuh. Plus tiga game lain di portofolio: Ember vs Frost (fighting, sudah ada analog + tombol arcade), Tumbleworks (fisika), Gilded Gull (petualangan kapal).</p>
+    <div class="proof">✔ Terverifikasi main beneran di browser: gol bisa dicetak, kiper bisa nepis, nol error.</div>
+    <div class="links"><a href="../games/pocket-soccer/">Pocket Soccer</a><a href="../games/ember-vs-frost/">Ember vs Frost</a><a href="../games/tumbleworks/">Tumbleworks</a><a href="../games/gilded-gull/">Gilded Gull</a></div>
+  </div>
+
+  <div class="card">
+    <h2>6. Audit Smart Contract</h2>
+    <p>Kontrak vault Solidity yang sengaja ditanami celah, diaudit seperti audit beneran: laporan berisi 3 temuan — reentrancy (Critical, kelas bug DAO), access control hilang (High, siapa pun bisa kuras vault), dan salah hitung bonus 100x (Medium) — lengkap dengan lokasi baris, dampak, dan rekomendasi. Plus versi kontrak yang sudah diperbaiki.</p>
+    <div class="proof">✔ Kedua kontrak lolos compile solc 0.8.26 tanpa error/warning; diff versi perbaikan persis sama dengan rekomendasi laporan.</div>
+    <div class="links"><a href="contract-audit/AUDIT.md">Laporan audit</a><a href="contract-audit/VulnerableVault.sol">Kontrak rentan</a><a href="contract-audit/FixedVault.sol">Kontrak perbaikan</a></div>
+  </div>
+
+  <div class="card">
+    <h2>7. Data & Riset — Harga BTC 90 Hari</h2>
+    <p>Data asli harga BTC harian (90 hari, API publik CoinGecko) → sengaja dikotori (duplikat, harga kelebihan nol, tanggal format campur, nilai hilang, volume negatif, urutan acak) → dibersihkan lagi dengan script yang mencatat setiap perbaikan → laporan riset dari data bersih.</p>
+    <div class="proof">✔ 90 baris mentah → 94 kotor → 88 bersih; semua harga hasil bersih cocok dengan data asli sampai ke sen. Temuan: BTC −26,08% dalam periode ini, drawdown maks −32,08%, volatilitas harian 2,04%.</div>
+    <div class="links"><a href="data-research/REPORT.md">Laporan riset</a><a href="data-research/cleaning-log.txt">Log pembersihan</a><a href="data-research/clean.csv">Data bersih (CSV)</a><a href="data-research/dirty.csv">Data kotor (CSV)</a></div>
+  </div>
+
+</main>
+</body>
+</html>
