@@ -1,4 +1,4 @@
-// Tumbleworks input: mouse and keyboard for the sandbox.
+// Tumbleworks input: pointer (mouse + touch) and keyboard for the sandbox.
 // Drag grabs and throws bodies on a spring, spawn tools place pieces,
 // pin joins two bodies, bomb blasts, erase removes. All coordinates are
 // mapped from the page into the game's 1280x800 logical space.
@@ -112,9 +112,10 @@ export function createInput(canvas, api) {
     }
   }
 
-  canvas.addEventListener('mousemove', onMove);
-  canvas.addEventListener('mousedown', onDown);
-  window.addEventListener('mouseup', onUp);
+  canvas.addEventListener('pointermove', onMove);
+  canvas.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
   window.addEventListener('keydown', onKey);
 
   return {

@@ -209,7 +209,7 @@ export function createWorld(seed) {
 
   function reset() {
     const fresh = createWorld(seed);
-    Object.keys(fresh).forEach((key) => { state[key] = fresh[key]; });
+    Object.keys(fresh.state).forEach((key) => { state[key] = fresh.state[key]; });
   }
 
   /** Advance the world one fixed step. `input` carries steer, sailTrim, aimAngle, fire, dig. */
