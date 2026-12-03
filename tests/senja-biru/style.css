@@ -68,7 +68,7 @@ h1, h2, blockquote { font-family: "Didot", "Bodoni MT", "Playfair Display", Geor
 .menu-list li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; font-size: 16.5px; }
 .menu-list .item em { color: var(--bronze); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; margin-left: 8px; }
 .menu-list .leader { flex: 1; border-bottom: 1px dotted #b9cde4; transform: translateY(-4px); }
-.menu-list .price { font-variant-numeric: tabular-nums; color: var(--ink); }
+.menu-list .price { font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .menu-list .price::before { content: "Rp "; color: var(--muted); font-size: 13px; }
 .menu-note { color: var(--muted); font-size: 14px; margin-top: 28px; }
 
