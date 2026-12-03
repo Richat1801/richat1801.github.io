@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ember vs Frost — Twin Blade Clash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="touch-ui" aria-hidden="true">
+      <div id="stick-zone">
+        <div class="stick-base"></div>
+        <div id="knob"></div>
+      </div>
+      <div class="btn-cluster">
+        <button class="abtn jab" data-vkey="KeyF" type="button">JAB</button>
+        <button class="abtn heavy" data-vkey="KeyG" type="button">HVY</button>
+        <button class="abtn special" data-vkey="KeyH" type="button">SPC</button>
+        <button class="abtn block" data-vkey="KeyS" type="button">BLK</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint">P1: A/D move · W jump · S block · F jab · G heavy · H special &nbsp;|&nbsp; P2: arrows · , jab · . heavy · / special &nbsp;|&nbsp; M mute · Esc title<br>On touch screens: left analog stick to move (push up to jump, down to block) + arcade buttons to attack — pick VS CPU.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
