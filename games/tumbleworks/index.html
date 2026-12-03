@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Build, Drop, Break</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Tumbleworks</h1>
+  <p class="tagline">Build it. Drop it. Break it. Build it better.</p>
+  <p id="score" class="score">Pieces placed: 0 · Challenges: 0/3 · Best height: 0 px</p>
+</header>
+<nav id="toolbar" class="toolbar" aria-label="Tools">
+  <span class="group-label">Tools</span>
+  <button data-tool="drag" class="active" title="Drag and throw pieces (D)">✋ Drag</button>
+  <button data-tool="spawn:plank" title="Wood plank (1)">🪵 Plank</button>
+  <button data-tool="spawn:beam" title="Steel beam (2)">🔩 Beam</button>
+  <button data-tool="spawn:ball" title="Rubber ball (3)">🔴 Ball</button>
+  <button data-tool="spawn:block" title="Stone block (4)">🧱 Block</button>
+  <button data-tool="spawn:ice" title="Ice block (5)">🧊 Ice</button>
+  <button data-tool="spawn:wheel" title="Wheel (6)">🛞 Wheel</button>
+  <button data-tool="spawn:balloon" title="Balloon (7)">🎈 Balloon</button>
+  <button data-tool="pin" title="Pin two bodies together (P)">📍 Pin</button>
+  <button data-tool="bomb" title="Blast (B)">💥 Bomb</button>
+  <button data-tool="erase" title="Remove a piece (E)">🧽 Erase</button>
+  <span class="group-label">Scenes</span>
+  <button data-preset="bridge" class="active">Bridge</button>
+  <button data-preset="tower">Tower</button>
+  <button data-preset="cart">Cart</button>
+  <button data-preset="domino">Domino</button>
+  <span class="group-label">World</span>
+  <button data-action="gravity" title="Flip gravity (G)">↕ Gravity</button>
+  <button data-action="quake" title="Shake everything (Q)">🌋 Quake</button>
+  <button data-action="pause" title="Pause (Space)">⏸ Pause</button>
+  <button data-action="clear" title="Clear pieces (C)">🗑 Clear</button>
+</nav>
+<main class="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Tumbleworks physics sandbox: build structures from planks, beams, balls and wheels, then test them"></canvas>
+  <aside id="challenges" class="challenges" aria-label="Challenges"></aside>
+  <div id="title" class="overlay">
+    <div class="panel">
+      <h2>Tumbleworks</h2>
+      <p>A physics sandbox. Spawn planks, beams, balls and wheels, pin them
+      into bridges, towers and carts — then drop, blast and shake them apart.</p>
+      <p>Three challenges wait: bridge the canyon, raise a tower past the flag
+      line, and roll the cart to the finish.</p>
+      <div class="start-row">
+        <button id="play">▶ Play</button>
+        <button data-preset-start="bridge">Bridge</button>
+        <button data-preset-start="tower">Tower</button>
+        <button data-preset-start="cart">Cart</button>
+        <button data-preset-start="domino">Domino</button>
+      </div>
+      <p class="keys">Drag to throw · 1–7 spawn · P pin · B bomb · E erase · R rotate · G gravity · Q quake · Space pause</p>
+    </div>
+  </div>
+  <div id="paused" class="overlay" hidden>
+    <div class="panel"><h2>Paused</h2><p>Press Space to keep building.</p></div>
+  </div>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

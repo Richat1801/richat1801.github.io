@@ -1,0 +1,32 @@
+/* Tumbleworks page: a dark workshop frame around the sky-blue sandbox. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #23272e; color: #f1f3f5; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.topbar { display: flex; align-items: baseline; gap: 14px; padding: 6px 14px; background: #171a1f; }
+.topbar h1 { margin: 0; font-size: 22px; letter-spacing: 0.5px; color: #ffd94c; }
+.tagline { margin: 0; color: #adb5bd; font-size: 13px; }
+.score { margin: 0 0 0 auto; font-size: 13px; color: #dee2e6; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 12px; background: #2b3038; border-top: 1px solid #3a4048; }
+.group-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #868e96; margin: 0 2px 0 8px; }
+.toolbar button { background: #495057; color: #f1f3f5; border: 1px solid #5c636d; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+.toolbar button:hover { background: #5c636d; }
+.toolbar button.active { background: #1971c2; border-color: #1971c2; }
+.stage { position: relative; height: calc(100% - 92px); display: flex; justify-content: center; background: #23272e; }
+#game { height: 100%; max-width: 100%; display: block; touch-action: none; }
+.challenges { position: absolute; top: 12px; right: 12px; width: 248px; display: flex; flex-direction: column; gap: 8px; }
+.challenge { background: rgba(23, 26, 31, 0.88); border: 1px solid #495057; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+.challenge strong { display: block; font-size: 13px; color: #ffd94c; }
+.challenge span { color: #ced4da; }
+.challenge.done { border-color: #37b24d; }
+.challenge.done strong { color: #69db7c; }
+.challenge .bar { height: 6px; background: #343a40; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+.challenge .bar i { display: block; height: 100%; background: #1971c2; }
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(23, 26, 31, 0.55); }
+.overlay[hidden] { display: none; }
+.panel { background: #171a1f; border: 1px solid #495057; border-radius: 12px; padding: 24px 28px; max-width: 560px; text-align: center; }
+.panel h2 { margin: 0 0 8px; font-size: 30px; color: #ffd94c; }
+.panel p { margin: 8px 0; color: #dee2e6; font-size: 14px; line-height: 1.5; }
+.panel .keys { color: #868e96; font-size: 12px; }
+.start-row { display: flex; gap: 8px; justify-content: center; margin: 16px 0 8px; }
+.start-row button { background: #1971c2; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 15px; cursor: pointer; }
+.start-row button:hover { background: #1864ab; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
