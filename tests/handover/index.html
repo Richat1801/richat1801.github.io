@@ -15,9 +15,11 @@
   .card h2 .no { background: #2563eb; color: #fff; font-size: 13px; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
   .card .why { color: #5b718c; font-size: 13.5px; margin: 0 0 12px; line-height: 1.55; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { padding: 7px 0 7px 30px; position: relative; font-size: 15px; line-height: 1.55; border-top: 1px solid #eef2f7; }
+  li { padding: 7px 0; font-size: 15px; line-height: 1.55; border-top: 1px solid #eef2f7; }
   li:first-child { border-top: none; }
-  li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 15px; height: 15px; border: 2px solid #9db8d8; border-radius: 4px; background: #fff; }
+  li label { display: flex; gap: 11px; align-items: flex-start; cursor: pointer; }
+  li input[type="checkbox"] { width: 19px; height: 19px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #2563eb; cursor: pointer; }
+  li.done .txt { color: #8aa0b8; text-decoration: line-through; }
   li b { font-weight: 650; }
   li span { color: #5b718c; }
   .warn { background: #fff7e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 16px 20px; font-size: 14.5px; line-height: 1.6; margin-bottom: 16px; }
@@ -91,7 +93,32 @@
 
   <div class="warn"><b>Aturan emas:</b> kalau sebuah langkah membuat klien tidak bisa pindah ke freelancer lain besok pagi, langkah itu salah. Kendali penuh di klien = kepercayaan = repeat order &amp; rekomendasi.</div>
 
-  <footer>Checklist serah terima — tim Richat × Sinso. Cetak halaman ini (Ctrl/Cmd + P) untuk versi kertas.</footer>
+  <footer>Checklist serah terima — tim Richat × Sinso. Centang tersimpan otomatis di browser ini. Cetak halaman ini (Ctrl/Cmd + P) untuk versi kertas.</footer>
 </main>
+<script>
+  // Turn each list item into a real, clickable, persistent checkbox row.
+  var KEY = 'handover-checklist-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  document.querySelectorAll('.card li').forEach(function (li, i) {
+    var id = 'item-' + i;
+    var label = document.createElement('label');
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = !!saved[id];
+    var txt = document.createElement('span');
+    txt.className = 'txt';
+    while (li.firstChild) txt.appendChild(li.firstChild);
+    label.appendChild(box);
+    label.appendChild(txt);
+    li.appendChild(label);
+    if (box.checked) li.classList.add('done');
+    box.addEventListener('change', function () {
+      li.classList.toggle('done', box.checked);
+      saved[id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+</script>
 </body>
 </html>
