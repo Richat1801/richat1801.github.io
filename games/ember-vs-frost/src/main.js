@@ -9,6 +9,7 @@ import { createParticles, spawnEmber, stepParticles } from './particles.js';
 import { drawGame, drawHowTo, drawTitle } from './render.js';
 import { stageShot } from './shots.js';
 import { ensureAudio, sfx, startMusic, toggleMute } from './audio.js';
+import { installTouch } from './touch.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -28,6 +29,7 @@ let time = 0;
 let emberAcc = 0;
 
 installInput(canvas);
+installTouch();
 
 function titleButtons() {
   return [
@@ -73,6 +75,7 @@ window.addEventListener('keydown', (e) => {
 
 function frame(now) {
   const dt = Math.min(0.05, 1 / 60);
+  document.body.classList.toggle('in-fight', screen === 'fight');
   time += dt;
   emberAcc += dt;
   if (emberAcc > 0.4) {

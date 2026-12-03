@@ -56,3 +56,13 @@ export function takeClick() {
 export function endFrame() {
   pressed.clear();
 }
+
+/** Touch controls feed the same held/pressed sets as the keyboard. */
+export function virtualDown(code) {
+  if (!held.has(code)) pressed.add(code);
+  held.add(code);
+}
+
+export function virtualUp(code) {
+  held.delete(code);
+}
