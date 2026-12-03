@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist Serah Terima Website — Dari Dapur ke Milik Klien</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef2f7; color: #12263f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 34px 20px 56px; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: #5b718c; margin: 0 0 26px; line-height: 1.6; font-size: 15px; }
+  .card { background: #fff; border: 1px solid #d7e1ee; border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .card h2 .no { background: #2563eb; color: #fff; font-size: 13px; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .card .why { color: #5b718c; font-size: 13.5px; margin: 0 0 12px; line-height: 1.55; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 7px 0 7px 30px; position: relative; font-size: 15px; line-height: 1.55; border-top: 1px solid #eef2f7; }
+  li:first-child { border-top: none; }
+  li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 15px; height: 15px; border: 2px solid #9db8d8; border-radius: 4px; background: #fff; }
+  li b { font-weight: 650; }
+  li span { color: #5b718c; }
+  .warn { background: #fff7e6; border: 1px solid #f0d48a; border-radius: 12px; padding: 16px 20px; font-size: 14.5px; line-height: 1.6; margin-bottom: 16px; }
+  .warn b { color: #8a6100; }
+  footer { color: #5b718c; font-size: 13px; text-align: center; margin-top: 26px; line-height: 1.6; }
+  @media print {
+    body { background: #fff; }
+    main { padding: 0; }
+    .card, .warn { break-inside: avoid; border-color: #bbb; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Checklist Serah Terima Website</h1>
+  <p class="sub">Dipakai setiap kali satu website bisnis selesai dan diserahkan ke klien — dari hasil di "dapur" (GitHub kita) sampai tayang publik dan 100% milik klien. Centang dari atas ke bawah, jangan ada yang loncat.</p>
+
+  <div class="card">
+    <h2><span class="no">1</span> QC Terakhir (sebelum klien lihat)</h2>
+    <p class="why">Kesalahan yang ketahuan klien duluan itu yang paling mahal harganya.</p>
+    <ul>
+      <li><b>Dibuka di HP, tablet, dan desktop</b> <span>— layout rapi di semua ukuran, tidak ada teks kepotong / harga patah baris</span></li>
+      <li><b>Semua tombol &amp; link diklik satu-satu</b> <span>— menu, form, tombol WhatsApp/telepon, anchor</span></li>
+      <li><b>Nol error</b> <span>— tidak ada gambar hilang, halaman kosong, atau fitur mati</span></li>
+      <li><b>Konten dicek ulang</b> <span>— harga, nomor HP, alamat, jam buka: sesuai data asli klien, bukan data contoh</span></li>
+      <li><b>Review mata kedua</b> <span>— dibuka di HP pribadi, dibaca seperti orang awam pertama kali datang</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">2</span> Akun &amp; Kepemilikan (atas nama klien)</h2>
+    <p class="why">Prinsipnya: semua kunci rumah dipegang pemilik rumah. Kita cuma tukang yang diundang masuk.</p>
+    <ul>
+      <li><b>Domain dibeli dengan email &amp; data klien</b> <span>— mis. namabisnis.id; jangan pernah pakai akun kita</span></li>
+      <li><b>Akun hosting dibuat atas nama klien</b> <span>— GitHub / Netlify / Vercel / hosting pilihan klien</span></li>
+      <li><b>Repo / file website dipindah ke akun klien</b> <span>— transfer kepemilikan, bukan sekadar diberi akses lihat</span></li>
+      <li><b>Semua kata sandi diserahkan lewat jalur aman</b> <span>— dan klien dianjurkan menggantinya setelah serah terima</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">3</span> Tayang Publik</h2>
+    <ul>
+      <li><b>Domain disambungkan ke hosting (DNS)</b> <span>— tunggu propagasi, biasanya 1–24 jam</span></li>
+      <li><b>HTTPS aktif</b> <span>— gembok hijau di browser; di GitHub Pages/Netlify/Vercel ini otomatis &amp; gratis</span></li>
+      <li><b>Dibuka dari jaringan lain</b> <span>— tes pakai data seluler, bukan cuma Wi-Fi rumah</span></li>
+      <li><b>Judul &amp; deskripsi halaman benar</b> <span>— yang muncul di hasil Google dan saat link dibagikan ke WhatsApp</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">4</span> Paket yang Diterima Klien</h2>
+    <ul>
+      <li><b>Link website yang sudah tayang</b></li>
+      <li><b>File sumber lengkap</b> <span>— HTML/CSS/JS + semua gambar, dalam repo klien + satu salinan zip</span></li>
+      <li><b>Panduan edit 1 halaman</b> <span>— cara ganti teks, harga, foto, nomor WhatsApp; bahasa awam</span></li>
+      <li><b>Daftar akun &amp; akses</b> <span>— domain, hosting, repo: di mana, login pakai apa</span></li>
+      <li><b>Catatan biaya tahunan</b> <span>— perpanjangan domain ±Rp200–300 rb/thn; hosting bisa tetap gratis</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="no">5</span> Setelah Serah Terima</h2>
+    <ul>
+      <li><b>Jatah revisi minor sesuai kesepakatan</b> <span>— mis. 2× revisi kecil dalam 14 hari; revisi besar = penawaran baru</span></li>
+      <li><b>Tawarkan paket perawatan (opsional)</b> <span>— update konten &amp; pantau web tetap online, biaya bulanan terpisah; klien bebas menolak</span></li>
+      <li><b>Minta testimoni</b> <span>— saat klien lagi senang-senangnya, ini bahan portofolio berikutnya</span></li>
+      <li><b>Arsipkan proyek</b> <span>— simpan salinan final + catatan versi di arsip kita</span></li>
+    </ul>
+  </div>
+
+  <div class="warn"><b>Aturan emas:</b> kalau sebuah langkah membuat klien tidak bisa pindah ke freelancer lain besok pagi, langkah itu salah. Kendali penuh di klien = kepercayaan = repeat order &amp; rekomendasi.</div>
+
+  <footer>Checklist serah terima — tim Richat × Sinso. Cetak halaman ini (Ctrl/Cmd + P) untuk versi kertas.</footer>
+</main>
+</body>
+</html>
